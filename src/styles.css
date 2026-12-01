@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --animate-fade-slide: fade-slide 0.25s ease-out;
+  --animate-pop: pop 0.18s ease-out;
+}
+
+@keyframes fade-slide {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  @apply bg-zinc-100 text-zinc-900 dark:bg-[#141417] dark:text-zinc-100 font-sans antialiased select-none;
+}
+
+.dark body {
+  @apply bg-[#141417];
+}
+
+/* Scrollbars */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  @apply bg-zinc-400/50 dark:bg-zinc-600/50 rounded-full border-2 border-transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover { @apply bg-zinc-500/70 dark:bg-zinc-500/70; }
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-zinc-200/80 bg-white/80 dark:border-zinc-700/60 dark:bg-zinc-900/60 backdrop-blur-sm shadow-sm;
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:shadow-md hover:border-zinc-300 dark:hover:border-zinc-600;
+  }
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-danger,
+  .btn-success {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all duration-150 cursor-pointer select-none;
+  }
+  .btn:active,
+  .btn-primary:active,
+  .btn-secondary:active,
+  .btn-ghost:active,
+  .btn-danger:active,
+  .btn-success:active {
+    transform: scale(0.98);
+  }
+  .btn:disabled,
+  .btn-primary:disabled,
+  .btn-secondary:disabled,
+  .btn-ghost:disabled,
+  .btn-danger:disabled,
+  .btn-success:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .btn-primary {
+    @apply bg-blue-600 text-white shadow-sm;
+  }
+  .btn-primary:hover {
+    @apply bg-blue-700;
+  }
+  .btn-secondary {
+    @apply bg-zinc-200/80 text-zinc-800 dark:bg-zinc-700/70 dark:text-zinc-100;
+  }
+  .btn-secondary:hover {
+    @apply bg-zinc-300/80 dark:bg-zinc-600/70;
+  }
+  .btn-ghost {
+    @apply text-zinc-700 dark:text-zinc-300;
+  }
+  .btn-ghost:hover {
+    @apply bg-zinc-200/70 dark:bg-zinc-700/50;
+  }
+  .btn-danger {
+    @apply bg-red-600 text-white shadow-sm;
+  }
+  .btn-danger:hover {
+    @apply bg-red-700;
+  }
+  .btn-success {
+    @apply bg-emerald-600 text-white shadow-sm;
+  }
+  .btn-success:hover {
+    @apply bg-emerald-700;
+  }
+  .input {
+    @apply w-full rounded-lg border border-zinc-300/80 bg-white/70 px-3 py-2 text-sm text-zinc-900 placeholder-zinc-400 outline-none transition-all
+      focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20
+      dark:border-zinc-600/70 dark:bg-zinc-800/60 dark:text-zinc-100 dark:placeholder-zinc-500;
+  }
+  .label {
+    @apply block text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400 mb-1.5;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+  .section-title {
+    @apply text-lg font-semibold tracking-tight;
+  }
+  .muted {
+    @apply text-zinc-500 dark:text-zinc-400;
+  }
+}
+
+.progress-track {
+  @apply h-1.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700/70;
+}
+.progress-fill {
+  @apply h-full rounded-full bg-blue-600 transition-[width] duration-300 ease-out;
+}
+.progress-fill-done { @apply bg-emerald-500; }
+.progress-fill-paused { @apply bg-amber-500; }
+.progress-fill-error { @apply bg-red-500; }
+
+.status-dot,
+.status-online,
+.status-offline {
+  @apply inline-block h-2 w-2 rounded-full;
+}
+.status-online {
+  @apply bg-emerald-500;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+.status-offline {
+  @apply bg-zinc-400 dark:bg-zinc-600;
+}
+
+.fade-slide { animation: var(--animate-fade-slide); }
+.pop { animation: var(--animate-pop); }
+
+.drag-active {
+  @apply border-blue-500 bg-blue-50/80 dark:bg-blue-950/40 scale-[1.01];
+}
+
+.toast-enter { animation: pop 0.2s ease-out; }
+
+.sidebar-item {
+  @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-600 dark:text-zinc-400
+    transition-all duration-150 cursor-pointer hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60 hover:text-zinc-900 dark:hover:text-zinc-100;
+}
+.sidebar-item.active {
+  @apply bg-blue-600/10 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300;
+}
+
+kbd {
+  @apply rounded border border-zinc-300 dark:border-zinc-600 bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-[10px] font-mono;
+}

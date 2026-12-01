@@ -1,0 +1,31 @@
+# Node
+node_modules/
+dist-web/
+
+# Rust / Tauri build outputs
+# (target dir override is machine-local; schemas are regenerated on build)
+src-tauri/target/
+src-tauri/.cargo/config.toml
+src-tauri/gen/schemas/
+target/
+*.exe
+*.msi
+*.dmp
+
+# Local binaries (delivered via GitHub Releases instead)
+dist/
+
+# Logs & crash dumps
+logs/
+*.log
+
+# Editor / tooling
+.opencode/
+opencode.jsonc
+.vscode/
+.idea/
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store
